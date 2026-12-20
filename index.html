@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativo de Placas de Vídeo — Mancer MCR-A520M-DXV4 (Foco: GTA VI & Plug & Play)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.85);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .badge-amd { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge-nvidia { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .badge-intel { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge-pnp { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .badge-bios { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Header -->
+        <header class="glass-card rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-1">
+                    <span>Análise de Hardware & Custo-Benefício</span>
+                    <span>•</span>
+                    <span>Setup: Mancer MCR-A520M-DXV4 (PCIe 3.0 x16)</span>
+                </div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                    Comparativo de GPUs para Jogos Pesados (GTA VI)
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">
+                    Avaliação técnica considerando facilidade de instalação (Plug & Play sem mexer na BIOS), largura de banda PCIe 3.0, VRAM e preços no Brasil.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">
+                    Fonte Mínima: <strong class="text-white">550W 80+</strong>
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300">
+                    CPU Recomendada: <strong class="text-white">Ryzen 5 5600+</strong>
+                </span>
+            </div>
+        </header>
+
+        <!-- Alertas Técnicos da Placa-Mãe -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="glass-card rounded-xl p-4 border-l-4 border-emerald-500">
+                <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+                    🔌 Plug & Play (Montar e Usar)
+                </h3>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    Placas <strong>AMD Radeon</strong> e <strong>NVIDIA GeForce</strong> funcionam imediatamente após encaixar e instalar o driver no Windows, sem exigir ajustes na BIOS da A520M.
+                </p>
+            </div>
+            <div class="glass-card rounded-xl p-4 border-l-4 border-amber-500">
+                <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                    ⚙️ Exceção: Intel Arc B580
+                </h3>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    A <strong>Arc B580</strong> NÃO é Plug & Play na A520M: exige ativar <strong>Above 4G Decoding</strong> e <strong>Resizable BAR</strong> na BIOS (além de Windows em modo UEFI/GPT) para não perder até 30% de FPS.
+                </p>
+            </div>
+            <div class="glass-card rounded-xl p-4 border-l-4 border-indigo-500">
+                <h3 class="text-sm font-bold text-indigo-400 flex items-center gap-2">
+                    🎮 Preparação para GTA VI (PCIe 3.0)
+                </h3>
+                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                    No slot PCIe 3.0 da A520M, placas de <strong>12GB ou 16GB</strong> evitam engasgos ao carregar texturas de mundo aberto, garantindo longevidade sem dor de cabeça.
+                </p>
+            </div>
+        </div>
+
+        <!-- Filtros Interativos -->
+        <div class="glass-card rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
+                <span class="text-xs font-semibold text-slate-400 mr-1">Filtrar:</span>
+                <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white transition">Todas (7)</button>
+                <button data-filter="plug-and-play" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 hover:bg-emerald-900/60 transition">🔌 Apenas Plug & Play (6)</button>
+                <button data-filter="custo-beneficio" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Custo-Benefício (12-16GB)</button>
+                <button data-filter="longevidade" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Máxima Longevidade</button>
+                <button data-filter="entrada" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Entrada (8GB)</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <label for="sort-select" class="text-xs font-semibold text-slate-400">Ordenar por:</label>
+                <select id="sort-select" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-indigo-500">
+                    <option value="score">Nota Custo-Benefício (GTA VI)</option>
+                    <option value="pnp-first">Plug & Play Primeiro + Nota</option>
+                    <option value="price-asc">Menor Preço Médio</option>
+                    <option value="price-desc">Maior Preço Médio</option>
+                    <option value="vram">Maior VRAM</option>
+                    <option value="perf">Maior Desempenho Bruto</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Gráficos Comparativos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-2xl p-5">
+                <h2 class="text-base font-bold text-white mb-1">Índice de Desempenho vs. Preço Médio (R$)</h2>
+                <p class="text-xs text-slate-400 mb-4">Comparação de força bruta estimada em 1080p/1440p (escala 0–100) e valor médio de mercado.</p>
+                <div class="h-72">
+                    <canvas id="perfPriceChart"></canvas>
+                </div>
+            </div>
+            <div class="glass-card rounded-2xl p-5">
+                <h2 class="text-base font-bold text-white mb-1">Custo por Gigabyte de VRAM (R$ / GB)</h2>
+                <p class="text-xs text-slate-400 mb-4">Quanto menor a barra, mais memória de vídeo você leva por cada real investido.</p>
+                <div class="h-72">
+                    <canvas id="vramCostChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Detalhados -->
+        <div id="gpu-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Preenchido via JS -->
+        </div>
+
+        <!-- Tabela Comparativa Completa -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-800">
+                <h2 class="text-base font-bold text-white">Tabela Técnica Consolidada</h2>
+                <p class="text-xs text-slate-400">Especificações de instalação (Plug & Play vs. BIOS), barramento, memória e compatibilidade com a Mancer MCR-A520M-DXV4.</p>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-900/90 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-800">
+                            <th class="p-4">Modelo</th>
+                            <th class="p-4">Instalação na A520M</th>
+                            <th class="p-4">VRAM & Tipo</th>
+                            <th class="p-4">Barramento / PCIe</th>
+                            <th class="p-4">Upscaling</th>
+                            <th class="p-4">Faixa de Preço</th>
+                            <th class="p-4">Veredito A520M</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gpu-table-body" class="divide-y divide-slate-800/70 text-xs">
+                        <!-- Preenchido via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="text-center text-xs text-slate-500 pb-4">
+            Valores de referência baseados nas cotações levantadas no varejo brasileiro. Verifique o comprimento máximo suportado pelo seu gabinete antes da compra.
+        </footer>
+    </div>
+
+    <script>
+        const gpus = [
+            {
+                id: 'rx7600',
+                name: 'ASRock Radeon RX 7600 Challenger Pro OC',
+                brand: 'AMD',
+                category: 'entrada',
+                categoryLabel: 'Entrada (8GB)',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 8,
+                memType: 'GDDR6 (128-bit)',
+                pcie: 'PCIe 4.0 x8',
+                upscaling: 'FSR 3 / Frame Gen',
+                minPrice: 1740,
+                avgPrice: 2250,
+                maxPrice: 2700,
+                perfScore: 62,
+                gtaScore: 68,
+                tdp: '165W (1x 8-pin)',
+                verdict: 'Montar e usar; exige reduzir texturas em jogos pesados.',
+                highlight: 'Melhor Preço de Entrada',
+                notes: '100% Plug & Play: basta encaixar e instalar o driver AMD. Excelente em 1080p custo-baixo (R$ 1.740–2.250), mas 8GB limitam texturas Ultra.'
+            },
+            {
+                id: 'b580',
+                name: 'ASRock Intel Arc B580 Steel Legend OC',
+                brand: 'Intel',
+                category: 'custo-beneficio',
+                categoryLabel: 'Custo-Benefício',
+                plugAndPlay: false,
+                installLabel: 'Requer Ajuste na BIOS',
+                vram: 12,
+                memType: 'GDDR6 (192-bit)',
+                pcie: 'PCIe 4.0 x8',
+                upscaling: 'XeSS 2 / Frame Gen',
+                minPrice: 1693,
+                avgPrice: 2450,
+                maxPrice: 2690,
+                perfScore: 76,
+                gtaScore: 86,
+                tdp: '190W (1x 8-pin)',
+                verdict: 'NÃO é Plug & Play: exige ativar Resizable BAR na BIOS.',
+                highlight: 'Menor R$/GB de VRAM',
+                notes: 'Entrega 12GB pelo preço de 8GB, mas exige entrar na BIOS da A520M, desativar CSM e ativar Above 4G Decoding + Resizable BAR.'
+            },
+            {
+                id: 'rtx3060',
+                name: 'ASUS Dual GeForce RTX 3060 V2 OC',
+                brand: 'NVIDIA',
+                category: 'custo-beneficio',
+                categoryLabel: 'Custo-Benefício',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 12,
+                memType: 'GDDR6 (192-bit)',
+                pcie: 'PCIe 4.0 x16',
+                upscaling: 'DLSS 3.5 (Upscaling)',
+                minPrice: 2625,
+                avgPrice: 2899,
+                maxPrice: 3290,
+                perfScore: 60,
+                gtaScore: 72,
+                tdp: '170W (1x 8-pin)',
+                verdict: 'Plug & Play + barramento x16 completo: zero perda na A520M.',
+                highlight: 'Plug & Play 12GB (x16)',
+                notes: 'Montar e jogar sem qualquer ajuste de BIOS, usando as 16 linhas PCIe da A520M e 12GB de VRAM, embora tenha menos força bruta que rivais novas.'
+            },
+            {
+                id: 'rx7600xt',
+                name: 'PCYES Radeon RX 7600 XT 16GB Edge',
+                brand: 'AMD',
+                category: 'custo-beneficio',
+                categoryLabel: 'Custo-Benefício',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 16,
+                memType: 'GDDR6 (128-bit)',
+                pcie: 'PCIe 4.0 x8',
+                upscaling: 'FSR 3 / Frame Gen',
+                minPrice: 3125,
+                avgPrice: 3190,
+                maxPrice: 3699,
+                perfScore: 69,
+                gtaScore: 84,
+                tdp: '190W (2x 8-pin)',
+                verdict: 'Plug & Play: 16GB anulam gargalo de memória no PCIe 3.0.',
+                highlight: 'Melhor Custo-Benefício PnP',
+                notes: 'Melhor opção "encaixou, instalou driver e jogou" para ter 16GB de VRAM sem precisar mexer em BIOS. Requer 2 conectores de 8 pinos da fonte.'
+            },
+            {
+                id: 'rtx5060',
+                name: 'MSI GeForce RTX 5060 8GB Shadow 2X OC',
+                brand: 'NVIDIA',
+                category: 'entrada',
+                categoryLabel: 'Entrada (8GB)',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 8,
+                memType: 'GDDR7 (128-bit)',
+                pcie: 'PCIe 5.0 x8',
+                upscaling: 'DLSS 4 / Multi Frame Gen',
+                minPrice: 3098,
+                avgPrice: 3239,
+                maxPrice: 3700,
+                perfScore: 80,
+                gtaScore: 78,
+                tdp: '145W (1x 8-pin)',
+                verdict: 'Plug & Play com GDDR7 e DLSS 4, mas limitada a 8GB.',
+                highlight: 'Mais Moderna de 8GB',
+                notes: 'Funciona direto ao ligar, consome pouca energia (145W) e usa DLSS 4, mas os 8GB pedem cautela nas texturas pesadas do GTA VI.'
+            },
+            {
+                id: 'rx9060xt',
+                name: 'Gigabyte Radeon RX 9060 XT Gaming OC 16GB',
+                brand: 'AMD',
+                category: 'longevidade',
+                categoryLabel: 'Longevidade',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 16,
+                memType: 'GDDR6 (128-bit)',
+                pcie: 'PCIe 5.0 x16',
+                upscaling: 'FSR 4 (IA) / Frame Gen',
+                minPrice: 3605,
+                avgPrice: 4298,
+                maxPrice: 5154,
+                perfScore: 91,
+                gtaScore: 95,
+                tdp: '180W (1x 8-pin)',
+                verdict: 'Plug & Play definitivo: 16GB + RDNA 4 + barramento x16.',
+                highlight: 'Escolha Ideal p/ GTA VI',
+                notes: '100% Plug & Play: une alto poder gráfico, FSR 4 por IA, barramento x16 e 16GB de VRAM para rodar GTA VI sem preocupações.'
+            },
+            {
+                id: 'rtx5060ti',
+                name: 'Palit GeForce RTX 5060 Ti Infinity 3 OC 16GB',
+                brand: 'NVIDIA',
+                category: 'longevidade',
+                categoryLabel: 'Longevidade',
+                plugAndPlay: true,
+                installLabel: 'Plug & Play (Sem BIOS)',
+                vram: 16,
+                memType: 'GDDR7 (128-bit)',
+                pcie: 'PCIe 5.0 x8',
+                upscaling: 'DLSS 4 / Multi Frame Gen',
+                minPrice: 4040,
+                avgPrice: 5455,
+                maxPrice: 6759,
+                perfScore: 96,
+                gtaScore: 94,
+                tdp: '180W (1x 8-pin)',
+                verdict: 'Plug & Play topo de linha (GDDR7 + DLSS 4 + 16GB).',
+                highlight: 'Máxima Tecnologia',
+                notes: 'Instalação direta sem BIOS. É a placa mais completa tecnicamente da lista (16GB GDDR7 + DLSS 4), ideal para Ray Tracing pesado.'
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'score';
+        let perfChartInstance = null;
+        let vramChartInstance = null;
+
+        function formatBRL(val) {
+            return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+        }
+
+        function getBrandBadge(brand) {
+            if (brand === 'AMD') return 'badge-amd';
+            if (brand === 'NVIDIA') return 'badge-nvidia';
+            return 'badge-intel';
+        }
+
+        function getFilteredAndSorted() {
+            let list = [...gpus];
+            if (currentFilter === 'plug-and-play') {
+                list = list.filter(g => g.plugAndPlay === true);
+            } else if (currentFilter !== 'all') {
+                list = list.filter(g => g.category === currentFilter);
+            }
+            
+            list.sort((a, b) => {
+                if (currentSort === 'score') return b.gtaScore - a.gtaScore;
+                if (currentSort === 'pnp-first') {
+                    if (a.plugAndPlay !== b.plugAndPlay) return a.plugAndPlay ? -1 : 1;
+                    return b.gtaScore - a.gtaScore;
+                }
+                if (currentSort === 'price-asc') return a.avgPrice - b.avgPrice;
+                if (currentSort === 'price-desc') return b.avgPrice - a.avgPrice;
+                if (currentSort === 'vram') return b.vram - a.vram || b.perfScore - a.perfScore;
+                if (currentSort === 'perf') return b.perfScore - a.perfScore;
+                return 0;
+            });
+            return list;
+        }
+
+        function renderCards(list) {
+            const container = document.getElementById('gpu-cards-grid');
+            container.innerHTML = list.map(gpu => {
+                const costPerGB = Math.round(gpu.avgPrice / gpu.vram);
+                const pnpBadge = gpu.plugAndPlay
+                    ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold badge-pnp">🔌 Plug & Play</span>`
+                    : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold badge-bios">⚙️ Exige BIOS</span>`;
+                return `
+                <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-indigo-500/60 transition duration-200">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold ${getBrandBadge(gpu.brand)}">${gpu.brand}</span>
+                                ${pnpBadge}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">${gpu.highlight}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white leading-snug mb-3">${gpu.name}</h3>
+                        
+                        <div class="grid grid-cols-3 gap-2 bg-slate-900/80 p-3 rounded-xl border border-slate-800 mb-4 text-center">
+                            <div>
+                                <div class="text-[10px] text-slate-400 uppercase">VRAM</div>
+                                <div class="text-sm font-extrabold text-white">${gpu.vram} GB</div>
+                            </div>
+                            <div class="border-x border-slate-800">
+                                <div class="text-[10px] text-slate-400 uppercase">Preço Médio</div>
+                                <div class="text-sm font-extrabold text-emerald-400">${formatBRL(gpu.avgPrice)}</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-slate-400 uppercase">R$ / GB</div>
+                                <div class="text-sm font-extrabold text-slate-200">R$ ${costPerGB}</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 mb-4">
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1">
+                                    <span class="text-slate-400">Índice Custo-Benefício (GTA VI)</span>
+                                    <span class="font-bold text-indigo-400">${gpu.gtaScore}/100</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                    <div class="bg-indigo-500 h-1.5 rounded-full" style="width: ${gpu.gtaScore}%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1">
+                                    <span class="text-slate-400">Força Bruta Relativa</span>
+                                    <span class="font-bold text-cyan-400">${gpu.perfScore}/100</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5">
+                                    <div class="bg-cyan-500 h-1.5 rounded-full" style="width: ${gpu.perfScore}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-slate-300 leading-relaxed mb-4">${gpu.notes}</p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>${gpu.pcie} • ${gpu.tdp}</span>
+                        <span class="text-slate-300 font-medium">A partir de ${formatBRL(gpu.minPrice)}</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderTable(list) {
+            const tbody = document.getElementById('gpu-table-body');
+            tbody.innerHTML = list.map(gpu => `
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="p-4 font-semibold text-white">
+                        <span class="inline-block w-2 h-2 rounded-full mr-2 ${gpu.brand === 'AMD' ? 'bg-red-500' : gpu.brand === 'NVIDIA' ? 'bg-green-500' : 'bg-blue-500'}"></span>
+                        ${gpu.name}
+                    </td>
+                    <td class="p-4">
+                        <span class="px-2 py-1 rounded-md text-[11px] font-semibold ${gpu.plugAndPlay ? 'badge-pnp' : 'badge-bios'}">
+                            ${gpu.plugAndPlay ? '🔌 ' : '⚙️ '}${gpu.installLabel}
+                        </span>
+                    </td>
+                    <td class="p-4 font-bold text-white">${gpu.vram}GB <span class="font-normal text-slate-400">${gpu.memType}</span></td>
+                    <td class="p-4 text-slate-300">${gpu.pcie}</td>
+                    <td class="p-4 text-slate-300">${gpu.upscaling}</td>
+                    <td class="p-4 font-semibold text-emerald-400">${formatBRL(gpu.minPrice)} – ${formatBRL(gpu.avgPrice)}</td>
+                    <td class="p-4 text-slate-300">${gpu.verdict}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderCharts(list) {
+            const labels = list.map(g => g.name.replace('ASRock ', '').replace('ASUS Dual ', '').replace('PCYES ', '').replace('MSI ', '').replace('Gigabyte ', '').replace('Palit ', '').replace('Radeon ', '').replace('GeForce ', ''));
+            const perfData = list.map(g => g.perfScore);
+            const priceData = list.map(g => g.avgPrice);
+            const vramCostData = list.map(g => Math.round(g.avgPrice / g.vram));
+            const barColors = list.map(g => g.brand === 'AMD' ? 'rgba(248, 113, 113, 0.8)' : g.brand === 'NVIDIA' ? 'rgba(74, 222, 128, 0.8)' : 'rgba(96, 165, 250, 0.8)');
+
+            if (perfChartInstance) perfChartInstance.destroy();
+            if (vramChartInstance) vramChartInstance.destroy();
+
+            const ctx1 = document.getElementById('perfPriceChart').getContext('2d');
+            perfChartInstance = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Força Bruta (0-100)',
+                            data: perfData,
+                            backgroundColor: 'rgba(99, 102, 241, 0.85)',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Preço Médio (R$)',
+                            data: priceData,
+                            type: 'line',
+                            borderColor: '#34d399',
+                            backgroundColor: '#34d399',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51, 65, 85, 0.3)' } },
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            min: 0,
+                            max: 110,
+                            ticks: { color: '#818cf8', font: { size: 10 } },
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            min: 0,
+                            ticks: {
+                                color: '#34d399',
+                                font: { size: 10 },
+                                callback: val => 'R$ ' + val
+                            },
+                            grid: { drawOnChartArea: false }
+                        }
+                    }
+                }
+            });
+
+            const ctx2 = document.getElementById('vramCostChart').getContext('2d');
+            vramChartInstance = new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Custo por GB de VRAM (R$)',
+                        data: vramCostData,
+                        backgroundColor: barColors,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: 'rgba(51, 65, 85, 0.3)' } },
+                        y: {
+                            ticks: {
+                                color: '#cbd5e1',
+                                font: { size: 10 },
+                                callback: val => 'R$ ' + val + '/GB'
+                            },
+                            grid: { color: 'rgba(51, 65, 85, 0.3)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateDashboard() {
+            const list = getFilteredAndSorted();
+            renderCards(list);
+            renderTable(list);
+            renderCharts(list);
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('ring-2', 'ring-white', 'bg-indigo-600', 'text-white');
+                    if (b.dataset.filter !== 'plug-and-play') {
+                        b.classList.add('bg-slate-800', 'text-slate-300');
+                    }
+                });
+                if (btn.dataset.filter === 'plug-and-play') {
+                    btn.classList.add('ring-2', 'ring-emerald-400');
+                } else {
+                    btn.classList.remove('bg-slate-800', 'text-slate-300');
+                    btn.classList.add('bg-indigo-600', 'text-white');
+                }
+                currentFilter = btn.dataset.filter;
+                updateDashboard();
+            });
+        });
+
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            updateDashboard();
+        });
+
+        updateDashboard();
+    </script>
+</body>
+</html>
